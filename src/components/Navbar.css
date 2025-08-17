@@ -1,0 +1,135 @@
+/* ✅ Smooth transitions for body */
+body {
+  background-color: #000; /* default dark */
+  color: #fff;
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+  margin: 0;
+  padding: 0;
+}
+
+/* ✅ Sticky glassmorphism navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  backdrop-filter: blur(12px); /* glass effect */
+  -webkit-backdrop-filter: blur(12px); /* Safari support */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+}
+
+/* ✅ DARK MODE NAVBAR */
+.navbar-custom-dark {
+  background-color: rgba(0, 0, 0, 0.6) !important; /* glassy dark */
+  color: #ffffff !important;
+}
+.navbar-custom-dark .navbar-brand,
+.navbar-custom-dark .nav-link {
+  color: #ffffff !important;
+}
+.navbar-custom-dark .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff !important;
+}
+.navbar-custom-dark .form-check-label {
+  color: #ffffff !important;
+}
+
+/* ✅ LIGHT MODE NAVBAR */
+.navbar-custom-light {
+  background-color: rgba(255, 255, 255, 0.6) !important; /* glassy light */
+  color: #000000 !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.navbar-custom-light .navbar-brand,
+.navbar-custom-light .nav-link {
+  color: #000000 !important;
+}
+.navbar-custom-light .nav-link:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #000000 !important;
+}
+.navbar-custom-light .form-check-label {
+  color: #000000 !important;
+}
+
+/* ✅ Brand styling */
+.navbar-brand {
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  transition: color 0.4s ease-in-out;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ✅ Nav items spacing */
+.navbar-nav .nav-item {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+/* ✅ Nav link hover transition and subtle shadow */
+.navbar-nav .nav-link {
+  transition: color 0.4s ease-in-out, background-color 0.4s ease-in-out, box-shadow 0.3s ease-in-out;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.navbar-nav .nav-link:hover {
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.4);
+}
+.navbar-custom-light .nav-link:hover {
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ✅ Mode switch toggle */
+.form-check-input {
+  width: 3rem;
+  height: 1.5rem;
+  background-color: #ccc;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.form-check-input:checked {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+/* ✅ Button-like links for About/Contact (removes default button style) */
+.nav-link.btn-link {
+  background: none;
+  border: none;
+  color: inherit;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nav-link.btn-link:focus {
+  outline: none;
+  box-shadow: none;
+}
+.nav-link.btn-link:hover {
+  text-decoration: underline;
+  background-color: transparent; /* keep it clean on hover */
+}
+/* 🔥 Underline animation on hover */
+.nav-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+

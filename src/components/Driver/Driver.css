@@ -1,0 +1,10 @@
+.driver-form {
+  max-width: 400px; /* Limit form width */
+  margin: 0 auto;   /* Center form */
+  padding: 20px;
+  background: transparent; /* no extra background */
+}
+
+.driver-form input.form-control {
+  width: 100%; /* stay responsive inside wrapper */
+}

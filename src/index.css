@@ -1,0 +1,95 @@
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide default cursor and apply custom glowing dot */
+body {
+  cursor: none;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(0, 255, 0, 0.5);
+  box-shadow: 0 0 20px 5px rgba(0, 255, 0, 0.6);
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: transform 0.05s ease;
+}
+
+/* Neon hover for cards */
+.dashboard-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.6), 0 0 30px rgba(0, 255, 0, 0.4);
+}
+
+/* About & Contact Glass Sections */
+.about-section,
+.contact-section {
+  min-height: 60vh;
+  padding: 4rem 2rem;
+  margin: 3rem auto;
+  max-width: 900px;
+  border-radius: 16px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+
+body.light .about-section,
+body.light .contact-section {
+  background: rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(8px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #000;
+}
+
+body.dark .about-section,
+body.dark .contact-section {
+  background: linear-gradient(
+    145deg,
+    rgba(20, 20, 20, 0.85),
+    rgba(35, 35, 35, 0.85)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.section-text {
+  font-size: 1.2rem;
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+.about-section:hover,
+.contact-section:hover {
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3),
+              0 0 40px rgba(0, 255, 255, 0.2);
+}
